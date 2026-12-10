@@ -13,7 +13,7 @@ def main():
         for p in Path(r'D:/programs/Maincraft/Minecraft/game/mods').glob('*.jar'):
             if not p.name.startswith('handson-delight'):shutil.copy2(p,run/'mods'/p.name)
     shutil.copy2(R/'build/libs/handson-delight-tests.jar',run/'mods/handson-delight-tests.jar')
-    display=Path(r'D:/IndustrialTechnology/DisplayDelight-1.7.10/build/libs/displaydelight-1.7.10-1.7.0-backport.1.jar')
+    display=R.parent/'DisplayDelight-1.7.10/build/libs/displaydelight-1.7.10-1.7.0-backport.1.jar'
     if display.exists():shutil.copy2(display,run/'mods'/display.name)
     if a.client:
         (run/'options.txt').write_text('renderDistance:4\nmaxFps:60\npauseOnLostFocus:false\n')

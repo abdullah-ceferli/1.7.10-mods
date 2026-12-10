@@ -1,9 +1,9 @@
 {
-  "version": "4.0.1-backport.2",
+  "version": "4.0.1-backport.4",
   "normalizedTextures": 88,
-  "jar": "D:\\1.7.10-mods\\Croptopia-1.7.10\\build\\libs\\croptopia-1.7.10-4.0.1-backport.2.jar",
-  "sha256": "90fd2ed493e51fbc2a58b0e09f2c63cc98eb7ed368b4dd2159af7ceb4155b308",
-  "javaUnits": 17,
+  "jar": "D:\\1.7.10-mods\\Croptopia-1.7.10\\build\\libs\\croptopia-1.7.10-4.0.1-backport.4.jar",
+  "sha256": "10dc22c14978badd34caaafee19934d8c115a338f314d682df1b914fdbca6e65",
+  "javaUnits": 20,
   "tests": false,
   "nativeApi": "D:\\1.7.10-mods\\industrialMOD\\.gradle-user\\caches\\minecraft\\net\\minecraftforge\\forge\\1.7.10-10.13.4.1614-1.7.10\\forgeSrc-1.7.10-10.13.4.1614-1.7.10.jar"
 }

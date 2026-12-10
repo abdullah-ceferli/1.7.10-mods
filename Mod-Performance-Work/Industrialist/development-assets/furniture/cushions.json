@@ -1,0 +1,332 @@
+{
+  "version": "26.3",
+  "owner": "Mojang / Microsoft",
+  "clientUrl": "https://piston-data.mojang.com/v1/objects/e877b6a07acd633fb3bb475002175cec036e7b87/client.jar",
+  "clientSha1": "e877b6a07acd633fb3bb475002175cec036e7b87",
+  "modelClass": "net.minecraft.client.model.object.cushion.CushionModel",
+  "modelClassSha256": "6c9dc9bfdbb3f9e882aaf2fa3a82645296fc02915fbf272e5b4ed393d07bbba9",
+  "textureSize": [
+    64,
+    64
+  ],
+  "textureOffset": [
+    0,
+    0
+  ],
+  "box": [
+    -31,
+    -4,
+    -1,
+    16,
+    4,
+    16
+  ],
+  "deformation": -0.005,
+  "partOffset": [
+    23,
+    4,
+    -7
+  ],
+  "renderer": {
+    "yRotation": "180 - cardinalYaw",
+    "xRotation": 180,
+    "translation": [
+      0,
+      -0.25,
+      0
+    ]
+  },
+  "itemModel": "minecraft:item/generated",
+  "assets": [
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/white_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/white_cushion.png",
+      "sha256": "cd95c93659ced69241c78bc714948a88534f77cae48affa7dae23c9871a322da",
+      "originalSha256": "61f7a02249a14be212481082bf264ed5025f20be9af41fa78f9ce7d004d41e8b",
+      "rgbaSha256": "92efb7c6b303ebab78b58325cee83bcd1ce231f9061efd40f01e722dfeb2910e",
+      "width": 64,
+      "height": 64,
+      "encodingAdaptation": "RGBA PNG for Java 8 ImageIO; original decoded RGBA pixels preserved"
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/white_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/white_cushion.png",
+      "sha256": "b59808bd6fbe3f07b7c6555a22c4e8f460c56bce4da43a4b1ca5f38eab1ee6e0",
+      "originalSha256": "b766339bac82d4558258167872aa50d84922e1bcdb350418cf9834d7f1f76deb",
+      "rgbaSha256": "ce503b321e1552f36f89aa0df7e1c6653c75141ab0b80beb6159abccc689bde3",
+      "width": 16,
+      "height": 16,
+      "encodingAdaptation": "RGBA PNG for Java 8 ImageIO; original decoded RGBA pixels preserved"
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/orange_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/orange_cushion.png",
+      "sha256": "faaf20b15c479e3f855debec82886761af56bd45be96c498498ca13e6eb28556",
+      "originalSha256": "faaf20b15c479e3f855debec82886761af56bd45be96c498498ca13e6eb28556",
+      "rgbaSha256": "8360bdf1ecd707161170892e7d14b07e24bf2129ae4ff5aa2f359abf07cafe8f",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/orange_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/orange_cushion.png",
+      "sha256": "7b93a86764515c2d537584477d2ad46d43b73ab40f17c27b3f9c3f4a0f7dcfff",
+      "originalSha256": "7b93a86764515c2d537584477d2ad46d43b73ab40f17c27b3f9c3f4a0f7dcfff",
+      "rgbaSha256": "61b4cdee8ec1cbe31c10fda54ed944c46e322b731b61af799603e9ec2d5e9661",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/magenta_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/magenta_cushion.png",
+      "sha256": "8208a98a0df91c4b2ccc11314d731df06bbe61e472e9c9d72acb1947205f382c",
+      "originalSha256": "8208a98a0df91c4b2ccc11314d731df06bbe61e472e9c9d72acb1947205f382c",
+      "rgbaSha256": "575b211471d75377e04de42930309f12b2d257d4cba3d8e83c35002968b1df89",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/magenta_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/magenta_cushion.png",
+      "sha256": "8fbe08f1c2fb285e39aac1c7aadb9cf052f3ff6a611bf0c409d2ad3535d6aff6",
+      "originalSha256": "8fbe08f1c2fb285e39aac1c7aadb9cf052f3ff6a611bf0c409d2ad3535d6aff6",
+      "rgbaSha256": "bdb75f956cf6e99d2e1b44b4762729fc8f39ef5487ac2a2147dd49582e408c26",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/light_blue_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/light_blue_cushion.png",
+      "sha256": "69e8c492343157370ecc34709825ec6cbe270b130bdd3157a374c83a8f2e29f7",
+      "originalSha256": "69e8c492343157370ecc34709825ec6cbe270b130bdd3157a374c83a8f2e29f7",
+      "rgbaSha256": "3da66167bd5d9f15ca9846acdaa995fc89e7fc7af4930418c57200a2a8acb88b",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/light_blue_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/light_blue_cushion.png",
+      "sha256": "a54fa088d98ce48c22dde3cf9101518c2cfcf7f27adc51ae46434da354b14033",
+      "originalSha256": "a54fa088d98ce48c22dde3cf9101518c2cfcf7f27adc51ae46434da354b14033",
+      "rgbaSha256": "294870ceb920aa41bfc04d693a19782c3a8906f74da323a4a4edee0f6fb8f197",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/yellow_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/yellow_cushion.png",
+      "sha256": "16eb570906a832c85ccce71a573aa12b562802f68911825b212e192d26f2378f",
+      "originalSha256": "16eb570906a832c85ccce71a573aa12b562802f68911825b212e192d26f2378f",
+      "rgbaSha256": "49264c57f5d9bec5c1759c33ccbe8825062df73e1ec2262487c6d3e7d1e50c5b",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/yellow_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/yellow_cushion.png",
+      "sha256": "d37310ca55f755d9973341072e663b5712d87ae27569c5be56ff44a77ed42711",
+      "originalSha256": "d37310ca55f755d9973341072e663b5712d87ae27569c5be56ff44a77ed42711",
+      "rgbaSha256": "53b8a074d53a7a4ee0d64e106112a4dac7e211b7febc4c52abf8781121abdf82",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/lime_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/lime_cushion.png",
+      "sha256": "b7d60d0e7c3f0c4c55342c72ee338fb80913fc2d68ab46e45c4c753d384db185",
+      "originalSha256": "b7d60d0e7c3f0c4c55342c72ee338fb80913fc2d68ab46e45c4c753d384db185",
+      "rgbaSha256": "0e4bcb1e91dccdb66eb600f72334ace9b87f410bf1401f14ffe9f0cb57f2ff30",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/lime_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/lime_cushion.png",
+      "sha256": "410dc9cf7ab1c42a40237077fe1b2e815c3467acdf02d6c647c253bc5860d76d",
+      "originalSha256": "410dc9cf7ab1c42a40237077fe1b2e815c3467acdf02d6c647c253bc5860d76d",
+      "rgbaSha256": "aa495770bfefea0ff7bcbb15e25d2a2fa1f4f4d33c35b2a6c99047bde0748bfb",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/pink_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/pink_cushion.png",
+      "sha256": "f941e42c79b79ee0001e62b5be5b7709778fd4a0d31f18bd54366991604c1a66",
+      "originalSha256": "f941e42c79b79ee0001e62b5be5b7709778fd4a0d31f18bd54366991604c1a66",
+      "rgbaSha256": "7642deeb1fd8aeb426ba2250f65c3dfae44e51ddd6be2dbb9ed0433139380bb8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/pink_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/pink_cushion.png",
+      "sha256": "449622bfb056f52638539cf23b55f96d6f3890ae50f1a211bae4c139223fdcd4",
+      "originalSha256": "449622bfb056f52638539cf23b55f96d6f3890ae50f1a211bae4c139223fdcd4",
+      "rgbaSha256": "8450c0c97990ff116bde1cc0aa6c556fcc0ef2f4fa786b7d55203e272dcde5fe",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/gray_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/gray_cushion.png",
+      "sha256": "1935e4d0efa7e0028c2fc5f1e0c2b93550244d35990763227eadb02990dbf73f",
+      "originalSha256": "1935e4d0efa7e0028c2fc5f1e0c2b93550244d35990763227eadb02990dbf73f",
+      "rgbaSha256": "606b1f4f5754788006c690dd370300d56865b67f241cb270fdf10546902d50e3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/gray_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/gray_cushion.png",
+      "sha256": "5810087b5241f689b67f278f060221166418e413fd3cf152a80f5a2cd01c3dda",
+      "originalSha256": "5810087b5241f689b67f278f060221166418e413fd3cf152a80f5a2cd01c3dda",
+      "rgbaSha256": "8020d005460385f74d783ec0539092704cbd928f9aad8fdfc7a3ebca5a9ddb95",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/light_gray_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/light_gray_cushion.png",
+      "sha256": "b11cce02a666c62d1c65d974e60bcaecdfea20ee25c622cd7d631b059e90bc76",
+      "originalSha256": "b11cce02a666c62d1c65d974e60bcaecdfea20ee25c622cd7d631b059e90bc76",
+      "rgbaSha256": "2ab7a9ce03132731aebbed3f199088e003c18fc819dcc2846fba14bfe54fd284",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/light_gray_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/light_gray_cushion.png",
+      "sha256": "c12c0a272c262fc1f16d1488eba1a95a20b4956b1d7acfa2fa93da73576e00ff",
+      "originalSha256": "c12c0a272c262fc1f16d1488eba1a95a20b4956b1d7acfa2fa93da73576e00ff",
+      "rgbaSha256": "acbbfad9d1736468ec33687024df93decf4b6208bc860ee650f80899320600d3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/cyan_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/cyan_cushion.png",
+      "sha256": "fc94b90a9ed4133fd199c6bb68b79ee8cae3947328811fda6854dfbf012e0840",
+      "originalSha256": "fc94b90a9ed4133fd199c6bb68b79ee8cae3947328811fda6854dfbf012e0840",
+      "rgbaSha256": "26035f6d64f54ae05eb08b5f0fbd0acfdf18aaf4f820b50e3ac9771aff038c49",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/cyan_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/cyan_cushion.png",
+      "sha256": "9c84b4df8a56e24c83ec17268f340e76e6e1b2636aae58d12f83418eecd3c2e5",
+      "originalSha256": "9c84b4df8a56e24c83ec17268f340e76e6e1b2636aae58d12f83418eecd3c2e5",
+      "rgbaSha256": "bca36f3c00907f4000b602120ac603b7b3b3cad4396ced339c71d00ce70f3701",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/purple_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/purple_cushion.png",
+      "sha256": "e3d5222e15ee371d0bdd8b27ff438ab3988c1ec5e92f110feeb2cc9784b70d6b",
+      "originalSha256": "e3d5222e15ee371d0bdd8b27ff438ab3988c1ec5e92f110feeb2cc9784b70d6b",
+      "rgbaSha256": "823e98fd5fea51b928eccfa7a49204b067cb912ef843c20340c789d4040aeca7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/purple_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/purple_cushion.png",
+      "sha256": "71fcc7c67650c5376e12e76b038484c06144ae7a018048aa06847ec8da26259c",
+      "originalSha256": "71fcc7c67650c5376e12e76b038484c06144ae7a018048aa06847ec8da26259c",
+      "rgbaSha256": "e1c73f4cc34ce2b2676ae67357e071abde3b230d87e1820f741ab8bf357101d0",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/blue_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/blue_cushion.png",
+      "sha256": "e5ac17312faa36b782d7ebf2a4a6b31f203d0089bc36331ea2229e09c55ececf",
+      "originalSha256": "e5ac17312faa36b782d7ebf2a4a6b31f203d0089bc36331ea2229e09c55ececf",
+      "rgbaSha256": "06c798f7e6ca8bb865e86abedf2ccfcd88b8a98aa6743f22c54018cf6137d0d7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/blue_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/blue_cushion.png",
+      "sha256": "1f6118b6f6be43925263727da6ea85f19f79ee8734c0c4342fa8bc36d777a6c2",
+      "originalSha256": "1f6118b6f6be43925263727da6ea85f19f79ee8734c0c4342fa8bc36d777a6c2",
+      "rgbaSha256": "4577e9b9a72ecca7e05d552e33a8ecb8be39659ecf74c5a85a074ec55ba7d130",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/brown_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/brown_cushion.png",
+      "sha256": "d3ccf32d569969a5a3b47425cd8281fb33e39cc100840724c1ba830236af7c3d",
+      "originalSha256": "d3ccf32d569969a5a3b47425cd8281fb33e39cc100840724c1ba830236af7c3d",
+      "rgbaSha256": "b07546e7b0be96b73ded28fcbafd043005c011184a15b8ddd7c16e6b0d777e88",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/brown_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/brown_cushion.png",
+      "sha256": "9ed90a48d8d82fe7d4c7a7fc66d3a009a68d5714b5ff05d84b2e4bdcfd47a982",
+      "originalSha256": "9ed90a48d8d82fe7d4c7a7fc66d3a009a68d5714b5ff05d84b2e4bdcfd47a982",
+      "rgbaSha256": "c100ab840a021ede7cb7ba49806b0454e17bace5d5de6e2d51bb338853f73683",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/green_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/green_cushion.png",
+      "sha256": "890b86f9ee041b69960cc67642157d4e0ee90446ff33e3109a0aa2f22cbec1a0",
+      "originalSha256": "890b86f9ee041b69960cc67642157d4e0ee90446ff33e3109a0aa2f22cbec1a0",
+      "rgbaSha256": "6873be78199b67fc8212da29a19444fb9a593925e61e63d5bd129143e83b1847",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/green_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/green_cushion.png",
+      "sha256": "9e990e5b06ca5b3e3ed6610251d964e48d5a6b315e5c35f18e76cf5722a7a592",
+      "originalSha256": "9e990e5b06ca5b3e3ed6610251d964e48d5a6b315e5c35f18e76cf5722a7a592",
+      "rgbaSha256": "3c3aab290e34b935758e525587d84f0900b711c5e7518cd2763e26c5fe980031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/red_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/red_cushion.png",
+      "sha256": "b49444737c9f8ab824c7d57b9369e02a3f5d46744207121f9083252ab71c01cc",
+      "originalSha256": "b49444737c9f8ab824c7d57b9369e02a3f5d46744207121f9083252ab71c01cc",
+      "rgbaSha256": "dd28c566acabf37c4e97173d7cf71eebc1f6527d641b1aef3259faba0e3f0a88",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/red_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/red_cushion.png",
+      "sha256": "13dea60fcd947eb21feba9d6fab81537e8be96a9835bb0620294c9f51014a45b",
+      "originalSha256": "13dea60fcd947eb21feba9d6fab81537e8be96a9835bb0620294c9f51014a45b",
+      "rgbaSha256": "e764cace77f658a900be0d257c29ff8eeae3a873eccdc6b05a26eac1d8451c82",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "originalPath": "assets/minecraft/textures/entity/cushion/black_cushion.png",
+      "path": "assets/industrialtech/textures/entity/cushion/black_cushion.png",
+      "sha256": "69847545f888e5cd5d6a50a9cceb1bb1376339f99cd3fe94ebdeed1a9cac984e",
+      "originalSha256": "69847545f888e5cd5d6a50a9cceb1bb1376339f99cd3fe94ebdeed1a9cac984e",
+      "rgbaSha256": "23e60f67501b71d43a084a8a4a23023f10440fada7131d779dae07b4f9886b7a",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "originalPath": "assets/minecraft/textures/item/black_cushion.png",
+      "path": "assets/industrialtech/textures/items/cushion/black_cushion.png",
+      "sha256": "0b9d6fc4a532a51fb30c753423e3fad10097645bdcc1dbf205613b351f626916",
+      "originalSha256": "0b9d6fc4a532a51fb30c753423e3fad10097645bdcc1dbf205613b351f626916",
+      "rgbaSha256": "b4736a0ef872b0de52f6b856d387510f4710c454bd7719b4668921efd0fe0fea",
+      "width": 16,
+      "height": 16
+    }
+  ]
+}

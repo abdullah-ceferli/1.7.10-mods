@@ -23,6 +23,8 @@ public final class FoldingBook {
     private final StationScreen screen;private final Minecraft mc=Minecraft.getMinecraft();private final RecipeBookModel model=new RecipeBookModel();
     private final RenderItem items=new RenderItem();private final Canvas[] pages={new Canvas(),new Canvas()};
     private final Canvas cover=new Canvas();private final String memory;
+    private final Map<RecipeBook.Entry,BookInventory.Owned> owned=new IdentityHashMap<RecipeBook.Entry,BookInventory.Owned>();
+    private boolean emptied;private double emptySince=-10;
     private final List<RecipeBook.Entry> all;private List<RecipeBook.Entry> shown=new ArrayList<RecipeBook.Entry>();
     private RecipeBook.Entry selected,hovered;private ItemStack pointed;private String query="",tab="all",clicked="";
     private int page,oldPage,heldTurns,heldWay;private boolean filter,typing,closed;private float open,flip=1,heldFrom;
@@ -37,19 +39,24 @@ public final class FoldingBook {
     public int visibleRecipes(){return shown.size();}
     public RecipeBook.Entry selected(){return selected;}
     public ItemStack pointed(){return pointed;}
-    private boolean ready(RecipeBook.Entry e){
-        ItemStack[] inventory=new ItemStack[36];for(int i=0;i<36;i++)inventory[i]=Stacks.empty(mc.thePlayer.inventory.getStackInSlot(i))?null:mc.thePlayer.inventory.getStackInSlot(i).copy();
-        for(List<ItemStack> options:e.displayInputs()){boolean found=false;for(int i=0;i<36;i++)if(!Stacks.empty(inventory[i])&&Stacks.matches(options,inventory[i])){inventory[i].stackSize--;found=true;break;}if(!found)return false;}return true;
-    }
-    private void refresh(){
-        shown.clear();for(RecipeBook.Entry e:all){
-            if(!BookMath.matches(query,e.output.getDisplayName(),e.id)||filter&&!ready(e))continue;
-            if(tab.equals("recent")&&!RECENT.contains(e.id)||tab.equals("assembly")&&e.assembly==null||tab.equals("cut")&&!e.id.startsWith("cut/"))continue;shown.add(e);
+    List<RecipeBook.Entry> catalog(){return all;}
+    private boolean ready(RecipeBook.Entry e){BookInventory.Owned state=owned.get(e);return state!=null&&state.ready;}
+    private void refresh(){refresh(false);}
+    private void refresh(boolean keepOrder){
+        BookInventory pool=new BookInventory(mc.thePlayer,screen.tile);owned.clear();final Map<RecipeBook.Entry,String> names=new IdentityHashMap<RecipeBook.Entry,String>();
+        boolean assembly=false,cut=false;for(RecipeBook.Entry e:all){owned.put(e,pool.evaluate(e));names.put(e,e.output.getDisplayName());assembly|=e.assembly!=null;cut|=e.id.startsWith("cut/");}
+        if(tab.equals("recent")&&RECENT.isEmpty()||tab.equals("assembly")&&!assembly||tab.equals("cut")&&!cut){tab="all";BookTabs.put(memory,null);}
+        final Map<RecipeBook.Entry,Integer> order=new IdentityHashMap<RecipeBook.Entry,Integer>();if(keepOrder)for(int i=0;i<shown.size();i++)order.put(shown.get(i),i);
+        shown.clear();int inTab=0;for(RecipeBook.Entry e:all){
+            if(!BookMath.matches(query,names.get(e),e.id))continue;
+            if(tab.equals("recent")&&!RECENT.contains(e.id)||tab.equals("assembly")&&e.assembly==null||tab.equals("cut")&&!e.id.startsWith("cut/"))continue;
+            inTab++;if(!filter||ready(e))shown.add(e);
         }
-        Collections.sort(shown,new Comparator<RecipeBook.Entry>(){public int compare(RecipeBook.Entry a,RecipeBook.Entry b){int c=Boolean.compare(ready(b),ready(a));if(c!=0)return c;return a.output.getDisplayName().compareToIgnoreCase(b.output.getDisplayName());}});
+        Collections.sort(shown,new Comparator<RecipeBook.Entry>(){public int compare(RecipeBook.Entry a,RecipeBook.Entry b){if(!order.isEmpty()){int c=Integer.compare(order.containsKey(a)?order.get(a):Integer.MAX_VALUE,order.containsKey(b)?order.get(b):Integer.MAX_VALUE);if(c!=0)return c;}int c=Boolean.compare(ready(b),ready(a));return c!=0?c:names.get(a).compareToIgnoreCase(names.get(b));}});
+        boolean empty=filter&&shown.isEmpty()&&inTab>0;if(empty&&!emptied)emptySince=seconds;emptied=empty;
         page=BookMath.turned(page,0,(shown.size()+11)/12,false);if(selected==null&&!shown.isEmpty())selected=shown.get(0);
     }
-    public void tick(){if(screen.clock()%20==0)refresh();if(heldWay!=0){float elapsed=(float)seconds-heldFrom;int due=BookMath.turnsDue(elapsed);if(due>heldTurns){turn(heldWay*(due-heldTurns));heldTurns=due;}}}
+    public void tick(){if(screen.clock()%20==0)refresh(true);if(heldWay!=0){float elapsed=(float)seconds-heldFrom;int due=BookMath.turnsDue(elapsed);if(due>heldTurns){turn(heldWay*(due-heldTurns));heldTurns=due;}}}
     public void draw(int mx,int my,float partial){
         mouseX=mx;mouseY=my;long now=System.nanoTime();float dt=Math.min(.1F,(now-last)/1e9F);last=now;seconds=(now-started)/1e9;
         if(dragMode==1){float[] p=screen.scene.bookPlane(mx,my,screen.width,screen.height),grab=screen.scene.bookPlane(grabX,grabY,screen.width,screen.height);offsetX=dragX+p[0]-grab[0];offsetY=dragY+p[1]-grab[1];}
@@ -77,7 +84,7 @@ public final class FoldingBook {
         }finally{
             screen.scene.end();saved.close();
         }
-        if(!Stacks.empty(pointed))screen.tooltip(pointed,mx,my);
+        if(!Stacks.empty(pointed))screen.tooltip(pointed,mx,my);else if(open>.98F&&right!=null&&right[0]>=6&&right[0]<22&&right[1]>=-14&&right[1]<1)screen.hint(net.minecraft.client.resources.I18n.format(filter?"handson_delight.book.only_ready":"handson_delight.book.showing_all"),mx,my);
     }
     private void drawPage(boolean leftPage,float angle,float turning,boolean resting,int listPage){
         GL11.glPushMatrix();float sin=(float)Math.sin(angle),cos=(float)Math.cos(angle),gap=.09F;
@@ -85,7 +92,7 @@ public final class FoldingBook {
         FloatBuffer matrix=BufferUtils.createFloatBuffer(16);
         float[] m={sin/12,0,(leftPage?-cos:cos)/12,0, 0,-1F/12,0,0, (leftPage?cos:-cos)*.015F,0,sin*.015F,0, 0,0,0,1};matrix.put(m).flip();GL11.glMultMatrix(matrix);
         if(turning!=0){GL11.glTranslatef(leftPage?72:0,0,8);GL11.glRotatef(turning*180F/(float)Math.PI,0,1,0);GL11.glTranslatef(leftPage?-72:0,0,0);}
-        Canvas c=pages[leftPage?0:1];if(resting)c.capture();c.paper(leftPage);c.rect(leftPage?67:0,0,5,96,.1F,0x285a3c18);c.rect(leftPage?70:0,0,2,96,.15F,0x285a3c18);
+        Canvas c=pages[leftPage?0:1];c.beginIcons();if(resting)c.capture();c.paper(leftPage);c.rect(leftPage?67:0,0,5,96,.1F,0x285a3c18);c.rect(leftPage?70:0,0,2,96,.15F,0x285a3c18);
         if(leftPage){
             if(resting&&!hasSearch()){tab(c,7,"all",new ItemStack(Items.compass));tab(c,25,"recent",new ItemStack(Items.clock));if(screen.tile instanceof CuttingBoardTile){tab(c,43,"assembly",new ItemStack(Content.ITEMS.get("hamburger")));tab(c,61,"cut",new ItemStack(Content.ITEMS.get("iron_knife")));}}
             if(hasSearch()){c.slip(2,68,11);c.magnifier(4,-9);String shown=query;while(!shown.isEmpty()&&mc.fontRenderer.getStringWidth(shown)>54)shown=shown.substring(1);c.text(shown,13,-9,1);if(typing&&((int)(seconds*2)&1)==0)c.rect(13+mc.fontRenderer.getStringWidth(shown),-10,1,9,1.9F,INK);}
@@ -94,7 +101,7 @@ public final class FoldingBook {
             }
             int n=Math.max(1,(shown.size()+11)/12);if(n>1){c.arrow(7,81,false);c.arrow(48,81,true);String number=(listPage+1)+"/"+n;c.text(number,33.5F-mc.fontRenderer.getStringWidth(number)/2F,83,1);}
         }else{
-            tab(c,6,"filter",new ItemStack(net.minecraft.init.Blocks.crafting_table));tab(c,24,"search",null);c.magnifier(28.5F,hasSearch()?-11:-8);c.ribbon(right!=null&&right[0]>=60&&right[0]<70&&right[1]>=-2&&right[1]<15);
+            float since=(float)(seconds-emptySince),nod=since>=0&&since<.8F?Math.abs((float)Math.sin(since/.8F*Math.PI*2))*2:0;GL11.glPushMatrix();GL11.glTranslatef(0,-nod,0);c.iconOffset=-nod;tab(c,6,"filter",new ItemStack(net.minecraft.init.Blocks.crafting_table));c.iconOffset=0;GL11.glPopMatrix();tab(c,24,"search",null);c.magnifier(28.5F,hasSearch()?-11:-8);c.ribbon(right!=null&&right[0]>=60&&right[0]<70&&right[1]>=-2&&right[1]<15);
             RecipeBook.Entry e=selected;if(e!=null){
                 c.item(e.output,28.5F,3,20);List<String> lines=mc.fontRenderer.listFormattedStringToWidth(e.output.getDisplayName(),61);float line=25;
                 for(int i=0;i<Math.min(2,lines.size());i++){String text=lines.get(i);c.text(text,38.5F-mc.fontRenderer.getStringWidth(text)/2F,line,1);line+=9;}
@@ -106,7 +113,7 @@ public final class FoldingBook {
                 totalRows=rows;visibleRows=visible;rowTop=line;barHigh=visible*18-1;gripHigh=Math.max(6,barHigh*visible/Math.max(1,rows));gripTop=line+(barHigh-gripHigh)*firstRow/Math.max(1,rows-visible);
                 if(visible<rows){c.rect(66.5F,line,2,barHigh,.3F,0x285a3c18);c.rect(66.5F,gripTop,2,gripHigh,.35F,scrolling?PICKED:0xa08a5a2b);}
                 for(int i=firstRow*3;i<Math.min(inputs.size(),(firstRow+visible)*3);i++){int inRow=Math.min(3,inputs.size()-i/3*3);float x=38.5F-(inRow*18-1)/2F+i%3*18,y=line+(i/3-firstRow)*18;
-                    List<ItemStack> choices=inputs.get(i);if(choices.isEmpty())continue;ItemStack shown=choices.get(((int)seconds)%choices.size());boolean found=has(shown);c.rect(x,y,17,17,.3F,found?READY:WELL);c.item(shown,x+.5F,y+.5F,16,!found);
+                    List<ItemStack> choices=inputs.get(i);if(choices.isEmpty())continue;ItemStack shown=choices.get(((int)seconds)%choices.size());boolean found=owned.get(e).found[i];c.rect(x,y,17,17,.3F,found?READY:WELL);c.item(shown,x+.5F,y+.5F,16,!found);
                     if(resting&&right!=null&&right[0]>=x&&right[0]<x+17&&right[1]>=y&&right[1]<y+17)pointed=shown;
                 }
                 if(withFoot){float width=e.foot.size()*15+(e.note.isEmpty()?0:mc.fontRenderer.getStringWidth(e.note));float x=38.5F-width/2;
@@ -115,7 +122,7 @@ public final class FoldingBook {
                 if(resting&&right!=null&&right[0]>=28.5F&&right[0]<48.5F&&right[1]>=3&&right[1]<23)pointed=e.output;
             }
         }
-        GL11.glPopMatrix();
+        c.flushIcons();GL11.glPopMatrix();
     }
     private static final float HALF_WIDE=7*.72F,HALF_HIGH=5*.72F,SCREEN_MARGIN=.3F,SIZE_LEAST=.75F,MOVE_WIDE=.75F,MOVE_HIGH=.5F;
     private static float[] limited(float size, float x, float y) {
@@ -253,11 +260,20 @@ public final class FoldingBook {
         void rect(float x,float y,float w,float h,float lift,int color){GL11.glDisable(GL11.GL_TEXTURE_2D);quad(x,y,x+w,y+h,lift,color,0,0,0,0);GL11.glEnable(GL11.GL_TEXTURE_2D);}
         void quad(float x,float y,float X,float Y,float z,int color,float u,float U,float v,float V){GL11.glColor4ub((byte)(color>>16),(byte)(color>>8),(byte)color,(byte)(color>>>24));Tessellator t=Tessellator.instance;t.startDrawingQuads();t.addVertexWithUV(x,y,z,u,v);t.addVertexWithUV(x,Y,z,u,V);t.addVertexWithUV(X,Y,z,U,V);t.addVertexWithUV(X,y,z,U,v);t.draw();GL11.glColor4f(1,1,1,1);}
         void frame(float x,float y,float n){rect(x,y,n,1,1.9F,PICKED);rect(x,y+n-1,n,1,1.9F,PICKED);rect(x,y,1,n,1.9F,PICKED);rect(x+n-1,y,1,n,1.9F,PICKED);}
+        private final List<Icon> icons=new ArrayList<Icon>();private float iconOffset;
+        private final class Icon {final ItemStack stack;final float x,y,size;final boolean faded;Icon(ItemStack s,float x,float y,float size,boolean faded){stack=s;this.x=x;this.y=y;this.size=size;this.faded=faded;}}
+        void beginIcons(){icons.clear();iconOffset=0;}
         void item(ItemStack s,float x,float y,float size){item(s,x,y,size,false);}
-        void item(ItemStack s,float x,float y,float size,boolean faded){if(Stacks.empty(s))return;GL11.glPushMatrix();GL11.glTranslatef(x,y,1.2F);GL11.glScalef(size/16,size/16,.01F);
-            RenderState.Texture opacity=faded?RenderState.fade():null;
-            try{RenderHelper.enableGUIStandardItemLighting();items.renderItemAndEffectIntoGUI(mc.fontRenderer,mc.getTextureManager(),s,0,0);}
-            finally{RenderHelper.disableStandardItemLighting();if(opacity!=null)opacity.close();GL11.glPopMatrix();}}
+        void item(ItemStack s,float x,float y,float size,boolean faded){if(!Stacks.empty(s))icons.add(new Icon(s,x,y+iconOffset,size,faded));}
+        void flushIcons(){
+            for(Icon i:icons)if(!i.faded)drawIcon(i);
+            boolean faded=false;for(Icon i:icons)faded|=i.faded;
+            if(faded)try(RenderState.Texture opacity=RenderState.fade()){for(Icon i:icons)if(i.faded)drawIcon(i);}
+            icons.clear();
+        }
+        void drawIcon(Icon i){GL11.glPushMatrix();GL11.glTranslatef(i.x,i.y,1.2F);GL11.glScalef(i.size/16,i.size/16,.01F);
+            try{RenderHelper.enableGUIStandardItemLighting();items.renderItemAndEffectIntoGUI(mc.fontRenderer,mc.getTextureManager(),i.stack,0,0);}
+            finally{RenderHelper.disableStandardItemLighting();GL11.glPopMatrix();}}
         void text(String s,float x,float y,float scale){GL11.glPushMatrix();GL11.glTranslatef(x,y,1.2F);GL11.glScalef(scale,scale,1);mc.fontRenderer.drawString(s,0,0,INK);GL11.glPopMatrix();}
         void arrow(float x,float y,boolean next){for(int row=0;row<11;row++){int off=Math.abs(row-5);float from=off<=1?1:5,to=11-off;if(to>from)rect(next?x+from:x+12-to,y+row,to-from,1,.3F,INK);}}
         void magnifier(float x,float y){rect(x+1,y,3,1,1.9F,INK);rect(x+1,y+4,3,1,1.9F,INK);rect(x,y+1,1,3,1.9F,INK);rect(x+4,y+1,1,3,1.9F,INK);rect(x+4,y+4,1,1,1.9F,INK);rect(x+5,y+5,2,1,1.9F,INK);rect(x+6,y+6,1,1,1.9F,INK);}

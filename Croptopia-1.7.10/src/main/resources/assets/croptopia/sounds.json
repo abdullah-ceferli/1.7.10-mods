@@ -1,0 +1,8 @@
+{
+  "brambleback.idle":   {"category": "hostile", "sounds": ["brambleback/idle"]},
+  "brambleback.hurt":   {"category": "hostile", "sounds": ["brambleback/hurt"]},
+  "brambleback.death":  {"category": "hostile", "sounds": ["brambleback/death"]},
+  "brambleback.step":   {"category": "hostile", "sounds": ["brambleback/step"]},
+  "brambleback.lunge":  {"category": "hostile", "sounds": ["brambleback/lunge"]},
+  "brambleback.bellow": {"category": "hostile", "sounds": ["brambleback/bellow"]}
+}

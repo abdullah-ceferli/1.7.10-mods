@@ -19,3 +19,7 @@ Backport.3 intercepts supported station clicks only on the server. Client checks
 ## Rendering-state regression (backport.4)
 
 Four rendering invariants cover explicit texture-combiner isolation, default/lightmap matrices and separate alpha blending, exception cleanup, and matching native font/item pixels after faded cookbook rendering. World HUD and main-menu screenshots are captured after closing the kitchen. Texture attributes are not delegated to glPushAttrib in this path. See MOBILE-RENDERING.md for the Android validation limit.
+
+## Cookbook performance regression (backport.8)
+
+`tools/verify_performance.py --label optimized` opens disposable native cooking sessions with Croptopia. Five cases measure 60 draws after 12 warmups. Ten cache/inventory/cursor/station checks, three exact framebuffer comparisons against the previous original-geometry renderer, 107 texture/font/HUD invariants, empty-inventory filtering, and camera restoration pass. Full native food compatibility, fresh-JVM reload and 18 client behavior groups pass with the same test JAR. Test classes are excluded from production. See PERFORMANCE.md and performance/ for records.

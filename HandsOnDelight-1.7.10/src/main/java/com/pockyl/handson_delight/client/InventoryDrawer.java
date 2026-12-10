@@ -17,18 +17,20 @@ public final class InventoryDrawer extends Gui {
     private final StationScreen screen;private final Minecraft mc=Minecraft.getMinecraft();private final RenderItem items=new RenderItem();
     private final List<Integer> slots=new ArrayList<Integer>();
     private int left,top,width,height;
-    InventoryDrawer(StationScreen screen){this.screen=screen;}
+    private final List<RecipeBook.Entry> catalog;private final ItemStack[] checked=new ItemStack[36];private final boolean[] allowed=new boolean[36];
+    InventoryDrawer(StationScreen screen){this.screen=screen;catalog=screen.book.catalog();}
     private boolean usable(ItemStack stack){
         if(Stacks.empty(stack))return false;
         if(screen.tile instanceof CookingPotTile){if(((CookingPotTile)screen.tile).isContainer(stack))return true;for(CookingRecipes.Recipe r:CookingRecipes.ALL){if(Stacks.same(r.container,stack))return true;for(List<ItemStack> options:r.inputs)if(Stacks.matches(options,stack))return true;}}
         else if(screen.tile instanceof GrillingTile)return GrillingRecipes.find(stack)!=null;
-        else if(screen.tile instanceof CuttingBoardTile){for(CuttingRecipes.Recipe r:CuttingRecipes.ALL)if(r.matchesInput(stack)||r.matchesTool(stack))return true;for(RecipeBook.Entry e:RecipeBook.list(screen.tile))if(e.assembly!=null)for(List<ItemStack> options:e.inputs)if(Stacks.matches(options,stack))return true;}
+        else if(screen.tile instanceof CuttingBoardTile){for(CuttingRecipes.Recipe r:CuttingRecipes.ALL)if(r.matchesInput(stack)||r.matchesTool(stack))return true;for(RecipeBook.Entry e:catalog)if(e.assembly!=null)for(List<ItemStack> options:e.inputs)if(Stacks.matches(options,stack))return true;}
         return false;
     }
+    private boolean usableSlot(int slot){ItemStack stack=mc.thePlayer.inventory.getStackInSlot(slot);if(Stacks.empty(stack)){checked[slot]=null;allowed[slot]=false;return false;}if(!Stacks.same(checked[slot],stack)){checked[slot]=stack.copy();allowed[slot]=usable(stack);}return allowed[slot];}
     private void layout(int mx,int my){
         boolean carrying=!Stacks.empty(mc.thePlayer.inventory.getItemStack());
-        if(!carrying&&!contains(mx,my)){Iterator<Integer> i=slots.iterator();while(i.hasNext())if(!usable(mc.thePlayer.inventory.getStackInSlot(i.next())))i.remove();}
-        for(int i=0;i<36;i++)if(usable(mc.thePlayer.inventory.getStackInSlot(i))&&!slots.contains(i))slots.add(i);
+        if(!carrying&&!contains(mx,my)){Iterator<Integer> i=slots.iterator();while(i.hasNext())if(!usableSlot(i.next()))i.remove();}
+        for(int i=0;i<36;i++)if(usableSlot(i)&&!slots.contains(i))slots.add(i);
         if(carrying){boolean empty=false;for(int i:slots)if(Stacks.empty(mc.thePlayer.inventory.getStackInSlot(i)))empty=true;if(!empty)for(int i=0;i<36;i++)if(Stacks.empty(mc.thePlayer.inventory.getStackInSlot(i))){slots.add(i);break;}}
         width=slots.isEmpty()?0:Math.min(slots.size(),COMPACT_COLUMNS)*PITCH+2*COMPACT_PAD;height=slots.isEmpty()?0:(slots.size()+8)/9*PITCH+2*COMPACT_PAD;
         left=Math.round((screen.width-width)*screen.scene.align);top=Math.round(screen.height-height-screen.scene.margin);

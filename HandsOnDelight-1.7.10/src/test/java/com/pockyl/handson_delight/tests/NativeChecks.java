@@ -23,7 +23,7 @@ import vectorwing.farmersdelight.legacy.*;
 public final class NativeChecks {
     private boolean done;private int tick;private final List<String> report=new ArrayList<String>();private WorldServer w;private EntityPlayerMP p;
     public static void check(boolean b,String s){if(!b)throw new AssertionError(s);}
-    @Mod.EventHandler public void init(FMLInitializationEvent e){FMLCommonHandler.instance().bus().register(this);if(e.getSide().isClient())ClientChecks.init();}
+    @Mod.EventHandler public void init(FMLInitializationEvent e){FMLCommonHandler.instance().bus().register(this);if(e.getSide().isClient()){if(Boolean.getBoolean("handson.qa.performance"))com.pockyl.handson_delight.client.StationPerformanceChecks.install();else ClientChecks.init();}}
     @SubscribeEvent public void tick(TickEvent.ServerTickEvent e){
         if(FMLCommonHandler.instance().getSide().isClient()||done||e.phase!=TickEvent.Phase.END||++tick<20)return;done=true;
         try{w=MinecraftServer.getServer().worldServerForDimension(0);p=new Cook(w);p.setPosition(1,81,1);p.capabilities.isCreativeMode=false;
@@ -34,7 +34,7 @@ public final class NativeChecks {
     private void pass(String s){report.add("PASS: "+s);}
     /** Forge's default fake player discards stats, so native achievement loops cannot terminate. */
     private static final class Cook extends net.minecraftforge.common.util.FakePlayer {
-        Cook(WorldServer w){super(w,new com.mojang.authlib.GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000c00c"),"KitchenChecks"));}
+        Cook(WorldServer w){super(w,new com.mojang.authlib.GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000c00c"),"KitchenChecks"));playerNetServerHandler=new net.minecraft.network.NetHandlerPlayServer(MinecraftServer.getServer(),new net.minecraft.network.NetworkManager(false),this){public void sendPacket(net.minecraft.network.Packet p){}};}
         @Override public void addStat(net.minecraft.stats.StatBase stat,int count){if(stat!=null)func_147099_x().func_150873_a(this,stat,func_147099_x().writeStat(stat)+count);}
     }
     private <T> T tile(int x,net.minecraft.block.Block b,Class<T> type){w.setBlock(x,79,0,Blocks.lava);w.setBlock(x,80,0,b,0,3);return type.cast(w.getTileEntity(x,80,0));}
@@ -42,7 +42,7 @@ public final class NativeChecks {
     private void clear(){for(int i=0;i<36;i++)p.inventory.setInventorySlotContents(i,null);}
     private int count(ItemStack item){int n=0;for(int i=0;i<36;i++)if(Stacks.same(p.inventory.getStackInSlot(i),item))n+=p.inventory.getStackInSlot(i).stackSize;return n;}
     private void run(){
-        FoodCompatibilityChecks.run(w,p);pass("Distinct knife recipes, native sheep drops, mutton cooking and restored food/board recipes pass");
+        FoodCompatibilityChecks.run(w,p);pass("Distinct knife recipes, craftable transparent basket, native feast bowl/portion/eating cycles, sheep drops, mutton cooking and restored food/board recipes pass");
         StoveCraftingChecks.run(w,p);pass("Stove crafts once through a real player workbench/output slot, consumes the correct materials, rejects invalid ingredients and does not duplicate its recipe");
         StirSkill skill=new StirSkill();for(int i=0;i<240;i++)skill.move(i,i,(float)Math.cos(i*.3),(float)Math.sin(i*.3),true,3);check(skill.grade(239)==3,"Good stirring should fill three stars");check(skill.grade(400)==0,"Idle stars must drain");
         StirSkill flood=new StirSkill();for(int i=0;i<2000;i++)flood.move(1,i,(float)Math.cos(i*.3),(float)Math.sin(i*.3),true,3);check(flood.stars(1)<1,"Packet flood raised stars");pass("Upstream stirring quality rewards steady circles, decays while idle, and bounds packet floods");

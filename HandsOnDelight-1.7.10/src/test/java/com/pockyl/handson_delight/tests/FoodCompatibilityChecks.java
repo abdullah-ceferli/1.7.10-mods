@@ -31,6 +31,26 @@ public final class FoodCompatibilityChecks {
         sheep.setGrowingAge(-100);drops=event(sheep);MinecraftForge.EVENT_BUS.post(drops);check(drops.drops.isEmpty(),"Baby sheep produced meat");
         sheep.setGrowingAge(0);drops=event(sheep);drops.setCanceled(true);MinecraftForge.EVENT_BUS.post(drops);check(drops.drops.isEmpty(),"Canceled drops produced mutton");
         check(FurnaceRecipes.smelting().getSmeltingResult(new ItemStack(FoodCompatibility.rawMutton)).getItem()==FoodCompatibility.cookedMutton,"Mutton cannot cook");
+
+        ContainerWorkbench basketTable=new ContainerWorkbench(p.inventory,w,0,80,0);
+        for(int i:new int[]{0,2,6,8})basketTable.craftMatrix.setInventorySlotContents(i,new ItemStack(Items.stick));
+        for(int i:new int[]{3,5,7})basketTable.craftMatrix.setInventorySlotContents(i,new ItemStack(Content.ITEMS.get("canvas")));
+        Slot basketOutput=(Slot)basketTable.inventorySlots.get(0);check(basketOutput.getStack()!=null&&basketOutput.getStack().getItem()==Item.getItemFromBlock(Content.basket),"Basket not craftable");ItemStack basket=basketOutput.decrStackSize(1);basketOutput.onPickupFromSlot(p,basket);for(int i=0;i<9;i++)check(Stacks.empty(basketTable.craftMatrix.getStackInSlot(i)),"Basket consumed wrong ingredients");
+        check(Content.basket.getLightOpacity()==0,"Hollow basket still blocks sky/block light");
+        w.setBlock(44,79,0,Blocks.stone);p.setPosition(44.5,80,-1);p.rotationPitch=80;check(basket.tryPlaceItemIntoWorld(p,w,44,79,0,1,.5F,1,.5F),"Basket native placement rejected");check(w.getTileEntity(44,80,0) instanceof BasketTile,"Basket inventory absent");StorageTile storage=(StorageTile)w.getTileEntity(44,80,0);storage.setInventorySlotContents(0,new ItemStack(Items.apple,3));check(storage.getStackInSlot(0).stackSize==3,"Basket lost food");
+        for(Object block:Content.MEALS.values()){
+            ServingBlock feast=(ServingBlock)block;if(feast.pie)continue;
+            for(int i=0;i<36;i++)p.inventory.setInventorySlotContents(i,null);p.inventory.currentItem=0;p.capabilities.isCreativeMode=false;
+            w.setBlock(48,79,0,Blocks.stone);w.setBlock(48,80,0,feast);ServingTile tile=(ServingTile)w.getTileEntity(48,80,0);check(tile.remaining==4,"Feast does not start with four servings");
+            check(!feast.onBlockActivated(w,48,80,0,p,1,.5F,.5F,.5F)&&tile.remaining==4,"Empty hand consumed a feast without its bowl");
+            for(int serving=0;serving<4;serving++){
+                for(int i=0;i<36;i++)p.inventory.setInventorySlotContents(i,null);p.inventory.setInventorySlotContents(0,new ItemStack(Items.bowl));
+                check(feast.onBlockActivated(w,48,80,0,p,1,.5F,.5F,.5F)&&tile.remaining==3-serving,"Bowl could not take exact serving: "+feast.id);
+                ItemStack food=null;for(ItemStack st:p.inventory.mainInventory)if(st!=null&&st.stackSize>0&&st.getItem() instanceof ItemFood){check(food==null,"Duplicate feast serving");food=st;}
+                check(food!=null&&food.stackSize==1,"No edible feast serving: "+feast.id);net.minecraft.nbt.NBTTagCompound hunger=new net.minecraft.nbt.NBTTagCompound();hunger.setInteger("foodLevel",1);hunger.setFloat("foodSaturationLevel",0);p.getFoodStats().readNBT(hunger);int before=p.getFoodStats().getFoodLevel();ItemStack remainder=food.getItem().onEaten(food,w,p);check(p.getFoodStats().getFoodLevel()>before,"Serving cannot be eaten: "+feast.id);check(remainder!=null&&remainder.getItem()==Items.bowl&&remainder.stackSize==1,"Serving lost its bowl: "+feast.id);
+            }
+            check(feast.leftovers?w.getBlock(48,80,0)==feast&&tile.remaining==0:w.isAirBlock(48,80,0),"Feast leftover state wrong");w.setBlockToAir(48,80,0);
+        }
         if(GameRegistry.findItem("croptopia","knife")==null)return;
         ContainerWorkbench table=new ContainerWorkbench(p.inventory,w,0,80,0);table.craftMatrix.setInventorySlotContents(1,new ItemStack(Items.iron_ingot));table.craftMatrix.setInventorySlotContents(3,new ItemStack(Items.stick));table.craftMatrix.setInventorySlotContents(4,new ItemStack(Items.iron_ingot));check(table.craftResult.getStackInSlot(0)!=null&&table.craftResult.getStackInSlot(0).getItem()==GameRegistry.findItem("croptopia","knife"),"Croptopia knife conflicts");
         check(FurnaceRecipes.smelting().getSmeltingResult(Stacks.resolve("croptopia:sea_lettuce")).getItem()==FoodCompatibility.driedSeaweed,"Seaweed not obtainable by drying sea lettuce");

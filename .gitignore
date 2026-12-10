@@ -44,10 +44,28 @@ local.properties
 /config/
 /saves/
 
+# Minecraft saves and disposable world fixtures
+saves/
+/world/
+/HBM-Refinery-Test-World/
+saves-backup*/
+test-world*/
+world-test*/
+run-test*/
+.toolchain/
+level.dat
+level.dat_old
+level.dat_new
+session.lock
+*.mca
+*.mcr
+
 # Track the curated latest mod builds
 !/Latest-Mods/**/*.jar
 !/Latest-Mods/sources/handson-delight-*.zip
 /Latest-Mods/tools/offline-skins-friends-service/data/
+# Large Industrial Technology assets are attached to GitHub Releases.
+/Latest-Mods/mods/IndustrialTechnology-1.7.10-2.29.0.jar
 
 # Local-only projects; keep these files on the PC and out of public uploads
 /CulturalDelights-1.7.10/

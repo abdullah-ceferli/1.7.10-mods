@@ -46,6 +46,13 @@ public final class FoodCompatibility {
         return null;
     }
     public static void recipes() {
+        // StorageBlock decides opacity before its basket flag is assigned in the constructor.
+        Content.basket.setLightOpacity(0);
+        // Bamboo is absent from native 1.7.10. Keep an existing provider's recipe.
+        Item basket=Item.getItemFromBlock(Content.basket);boolean obtainable=false;
+        for(Object o:CraftingManager.getInstance().getRecipeList()){IRecipe r=(IRecipe)o;ItemStack out=r.getRecipeOutput();if(out!=null&&out.getItem()==basket){obtainable=true;break;}}
+        if(!obtainable)GameRegistry.addRecipe(new ItemStack(Content.basket),"S S","C C","SCS",'S',Items.stick,'C',Content.ITEMS.get("canvas"));
+
         ItemStack sea=item("croptopia","sea_lettuce");if(sea!=null)GameRegistry.addSmelting(sea,new ItemStack(driedSeaweed),.1F);
         for(String name:new String[]{"flint","iron","golden","diamond"}) {
             Item knife=Content.ITEMS.get(name+"_knife");if(knife==null)continue;
@@ -67,6 +74,15 @@ public final class FoodCompatibility {
         ItemStack meat=Stacks.resolve(event.entityLiving.isBurning()?"minecraft:cooked_mutton":"minecraft:mutton");if(meat==null)return;
         int loot=Math.max(0,Math.min(100,event.lootingLevel));meat.stackSize=1+event.entityLiving.getRNG().nextInt(2)+(loot==0?0:event.entityLiving.getRNG().nextInt(loot+1));
         event.drops.add(new EntityItem(event.entityLiving.worldObj,event.entityLiving.posX,event.entityLiving.posY,event.entityLiving.posZ,meat));
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public void feastHint(net.minecraftforge.event.entity.player.PlayerInteractEvent e){
+        if(e.world.isRemote||e.isCanceled()||e.useBlock==Event.Result.DENY||e.action!=net.minecraftforge.event.entity.player.PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK)return;
+        net.minecraft.block.Block b=e.world.getBlock(e.x,e.y,e.z);
+        if(!(b instanceof ServingBlock)||((ServingBlock)b).pie||ServingBlock.portions(e.world.getTileEntity(e.x,e.y,e.z))<=0||!Stacks.empty(e.entityPlayer.getHeldItem()))return;
+        net.minecraft.nbt.NBTTagCompound data=e.entityPlayer.getEntityData();long now=e.world.getTotalWorldTime(),last=data.getLong("handson_delight.feastHint");
+        if(data.hasKey("handson_delight.feastHint")&&now>=last&&now-last<40)return;
+        data.setLong("handson_delight.feastHint",now);e.entityPlayer.addChatMessage(new net.minecraft.util.ChatComponentTranslation("handson_delight.feast.use_bowl"));
     }
     private FoodCompatibility(){}
     public static FoodCompatibility events(){return new FoodCompatibility();}

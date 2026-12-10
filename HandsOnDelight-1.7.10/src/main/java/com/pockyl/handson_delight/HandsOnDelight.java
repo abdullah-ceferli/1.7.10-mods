@@ -10,7 +10,7 @@ import org.apache.logging.log4j.Logger;
 
 @Mod(modid="handson_delight",name="Hands-On Delight",version=HandsOnDelight.VERSION,dependencies="required-after:farmersdelight@[1.1.1]")
 public final class HandsOnDelight {
-    public static final String VERSION="1.5.1-backport.7";
+    public static final String VERSION="1.5.1-backport.9";
     public static final SimpleNetworkWrapper NETWORK=NetworkRegistry.INSTANCE.newSimpleChannel("handson_delight");
     @SidedProxy(clientSide="com.pockyl.handson_delight.client.ClientProxy",serverSide="com.pockyl.handson_delight.CommonProxy") public static CommonProxy proxy;
     public static Logger log;

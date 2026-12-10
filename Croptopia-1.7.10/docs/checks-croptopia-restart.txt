@@ -1,2 +1,3 @@
 PASS: A fresh server reload preserves source crop identity and mature metadata
+PASS: A fresh server reload preserves the Brambleback's identity, custom name and health
 Failed: 0

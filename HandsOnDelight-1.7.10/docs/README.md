@@ -1,6 +1,6 @@
 # Hands-On Delight вЂ” Minecraft 1.7.10
 
-A native adaptation of Pocky's Hands-On Delight 1.5.1 for Farmer's Delight Classic. Version **1.5.1-backport.7**. Small 1.7.10 maintenance credit: Zahin. Original authors and MIT notices are retained.
+A native adaptation of Pocky's Hands-On Delight 1.5.1 for Farmer's Delight Classic. Version **1.5.1-backport.9**. Small 1.7.10 maintenance credit: Zahin. Original authors and MIT notices are retained.
 
 Requires Java 8, Forge 10.13.4.1614, Farmer's Delight Classic **1.1.1**, and **UniMixins 0.3.1**. NEI integration is tested with NotEnoughItems **2.3.54-GTNH** and CodeChickenCore **1.4.10**. Install the production Hands-On JAR on the client and server. Keep the leading `+` on the UniMixins filename.
 
@@ -43,3 +43,9 @@ Use `python tools/build.py --tests` and `python tools/verify.py` for the dedicat
 For the native stove recipe and its required brick blocks, see [stove crafting](STOVE_CRAFTING.md).
 
 For knife conflicts, restored sushi/roll recipes and sheep mutton, see [food compatibility](FOOD_COMPATIBILITY.md).
+
+## Cookbook performance (backport.8)
+
+Recipe catalogs, ingredient readiness and drawer item eligibility are cached instead of rebuilt per rendered item. Original book geometry is submitted in seven batches. Original models, page layout, animation and mobile-safe texture state are preserved. All recipes remain available with an empty inventory when the right-page craftable-only filter is off; its original tooltip and empty-list nod now identify the switch. An empty remembered Recent tab falls back to All.
+
+The stocked-board desktop fixture improved from 67.06 ms to 0.95 ms per GUI draw and from about 265 MB to 11.6 KB allocated per draw. This measures the UI on this PC, not full-game or phone FPS. Android confirmation remains pending. See [performance measurements](PERFORMANCE.md).

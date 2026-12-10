@@ -8,15 +8,15 @@
       "project": "Croptopia-1.7.10",
       "name": "Croptopia",
       "modid": "croptopia",
-      "version": "4.0.1-backport.2",
-      "source": "Croptopia-1.7.10/build/libs/croptopia-1.7.10-4.0.1-backport.2.jar",
-      "filename": "croptopia-1.7.10-4.0.1-backport.2.jar",
-      "bytes": 1992029,
-      "sha256": "90fd2ed493e51fbc2a58b0e09f2c63cc98eb7ed368b4dd2159af7ceb4155b308",
-      "status": "initial test build",
+      "version": "4.0.1-backport.4",
+      "source": "Croptopia-1.7.10/build/libs/croptopia-1.7.10-4.0.1-backport.4.jar",
+      "filename": "croptopia-1.7.10-4.0.1-backport.4.jar",
+      "status": "Experimental backport with the command-only Brambleback and Ravager Meat",
       "embeddedMods": [],
       "alternative": false,
-      "path": "mods/croptopia-1.7.10-4.0.1-backport.2.jar"
+      "path": "mods/croptopia-1.7.10-4.0.1-backport.4.jar",
+      "bytes": 2065229,
+      "sha256": "10dc22c14978badd34caaafee19934d8c115a338f314d682df1b914fdbca6e65"
     },
     {
       "project": "DisplayDelight-1.7.10",
@@ -36,31 +36,29 @@
       "project": "HandsOnDelight-1.7.10",
       "name": "Hands-On Delight",
       "modid": "handson_delight",
-      "version": "1.5.1-backport.7",
-      "source": "HandsOnDelight-1.7.10/dist/handson-delight-1.7.10-1.5.1-backport.7.jar",
-      "filename": "handson-delight-1.7.10-1.5.1-backport.7.jar",
-      "bytes": 1173520,
-      "sha256": "7bbd688ad83ba174112e5b1627fd2f9bd51fa037607ba498b2b9e07e09250f95",
-      "status": "built; native client/server and reload checks passed",
+      "version": "1.5.1-backport.9",
+      "source": "HandsOnDelight-1.7.10/dist/handson-delight-1.7.10-1.5.1-backport.9.jar",
+      "filename": "handson-delight-1.7.10-1.5.1-backport.9.jar",
+      "bytes": 1180523,
+      "sha256": "0a95dd6a561b446764a1afb687c1c1a033ca1b6b907ee03025d069652fb94e57",
+      "status": "built; basket lighting/crafting, original feast servings and native cooking/UI/performance/reload checks passed",
       "embeddedMods": [],
       "alternative": false,
-      "path": "mods/handson-delight-1.7.10-1.5.1-backport.7.jar",
+      "path": "mods/handson-delight-1.7.10-1.5.1-backport.9.jar",
       "sourceArchive": {
-        "path": "sources/handson-delight-1.7.10-1.5.1-backport.7-sources.zip",
-        "sha256": "750729eabbd39eeb38ab699de35f22d69e11bd2db0a658fb58ae18252a47bea4",
-        "bytes": 2039378
+        "path": "sources/handson-delight-1.7.10-1.5.1-backport.9-sources.zip",
+        "sha256": "874d9576a888e5559611fbe1789074baccd5d6643b894564c14b330bd468e692",
+        "bytes": 2435106
       }
     },
     {
-      "project": "industrialMOD",
+      "project": "Mod-Performance-Work/Industrialist",
       "name": "Industrial Technology",
       "modid": "industrialtech",
-      "version": "2.16.0",
-      "source": "industrialMOD/build/libs/IndustrialTechnology-1.7.10-2.16.0.jar",
-      "filename": "IndustrialTechnology-1.7.10-2.16.0.jar",
-      "bytes": 17701378,
-      "sha256": "8b8acf828fa7766a09d47966ab6ca127de5364f0eaef8ff657b4f133db49045c",
-      "status": "built; Carpenter/Chisel copying, Survival costs, native client/reload and ordinary-building regression verified",
+      "version": "2.29.0",
+      "source": "Mod-Performance-Work/Industrialist/build/libs/IndustrialTechnology-1.7.10-2.29.0.jar",
+      "filename": "IndustrialTechnology-1.7.10-2.29.0.jar",
+      "status": "Normal and bounded free-camera blueprint placement verified in native Forge",
       "embeddedMods": [
         {
           "modid": "OpenComputers",
@@ -68,11 +66,13 @@
         }
       ],
       "alternative": false,
-      "path": "mods/IndustrialTechnology-1.7.10-2.16.0.jar",
+      "path": "mods/IndustrialTechnology-1.7.10-2.29.0.jar",
+      "bytes": 143025010,
+      "sha256": "c72391016e558532fade5fa839bc0316ab7d2567edc17de8e01dc81d5ac4a981",
       "sourceArchive": {
-        "path": "sources/IndustrialTechnology-1.7.10-2.16.0-sources.jar",
-        "sha256": "4b5a069e0f0a500c3591be612041f7ce64b4b057e47c4454d645afa898c5e340",
-        "bytes": 11054075
+        "path": "sources/IndustrialTechnology-1.7.10-2.29.0-sources.zip",
+        "bytes": 129207530,
+        "sha256": "d7f020e0398ecc663b239e760aeb1c3ddd1088ec5d4ee73525e8d5c9ce851e02"
       }
     },
     {
@@ -159,6 +159,120 @@
       "alternative": false,
       "clientOnly": true,
       "path": "mods/MobilePerformance-1.7.10-1.0.0.jar"
+    },
+    {
+      "project": "WayfarerMap-LAN-1.7.10",
+      "name": "Wayfarer's Map LAN",
+      "modid": "wayfarmap",
+      "version": "0.0.13-lan.3",
+      "source": "WayfarerMap-LAN-1.7.10/release/wayfarmap-0.0.13-lan.3.jar",
+      "filename": "wayfarmap-0.0.13-lan.3.jar",
+      "status": "LAN exploration and travel routes verified with a host restart",
+      "embeddedMods": [],
+      "alternative": false,
+      "path": "mods/wayfarmap-0.0.13-lan.3.jar",
+      "bytes": 1922129,
+      "sha256": "ee8c2eaf2d33adf7de462480ee92d88a5915a9b1eee1429566b129c31005f1a2",
+      "sourceArchive": {
+        "path": "sources/WayfarerMap-LAN-1.7.10-0.0.13-lan.3-sources.zip",
+        "bytes": 1666574,
+        "sha256": "cd6a4e851bb7852b0a7080fcd028bc8f5e386d230aab8e6c64bb434205f6b94e"
+      }
+    },
+    {
+      "project": "Mod-Performance-Work/Mekanism",
+      "name": "Mekanism Core",
+      "modid": "Mekanism",
+      "version": "9.10.51-modern.13-perf.3",
+      "source": "Mod-Performance-Work/Mekanism/output/Mekanism-Modern-1.7.10-9.10.51-modern.13-perf.3-Core.jar",
+      "filename": "Mekanism-Modern-1.7.10-9.10.51-modern.13-perf.3-Core.jar",
+      "status": "Matched module set verified in Forge",
+      "embeddedMods": [],
+      "alternative": false,
+      "path": "mods/Mekanism-Modern-1.7.10-9.10.51-modern.13-perf.3-Core.jar",
+      "bytes": 15779567,
+      "sha256": "c12de70472d285d74b24702859f661f9458793a304e73c9cac3762705be03c0c",
+      "sourceArchive": {
+        "path": "sources/Mekanism-Modern-1.7.10-9.10.51-modern.13-perf.3-sources.zip",
+        "bytes": 19625869,
+        "sha256": "022c9ea00cd45c03d5bc13ef58ee1ee3a4d548e0116492c8f2d91b07601079b0"
+      }
+    },
+    {
+      "project": "Mod-Performance-Work/Mekanism",
+      "name": "Mekanism Generators",
+      "modid": "MekanismGenerators",
+      "version": "9.10.51-modern.13-perf.3",
+      "source": "Mod-Performance-Work/Mekanism/output/Mekanism-Modern-1.7.10-9.10.51-modern.13-perf.3-Generators.jar",
+      "filename": "Mekanism-Modern-1.7.10-9.10.51-modern.13-perf.3-Generators.jar",
+      "status": "Matched module set verified in Forge",
+      "embeddedMods": [],
+      "alternative": false,
+      "path": "mods/Mekanism-Modern-1.7.10-9.10.51-modern.13-perf.3-Generators.jar",
+      "bytes": 285949,
+      "sha256": "5eb7813df77514779b607d4265e21c9fb43870d2fcd3e3027bd50f21baf84634",
+      "sourceArchive": {
+        "path": "sources/Mekanism-Modern-1.7.10-9.10.51-modern.13-perf.3-sources.zip",
+        "bytes": 19625869,
+        "sha256": "022c9ea00cd45c03d5bc13ef58ee1ee3a4d548e0116492c8f2d91b07601079b0"
+      }
+    },
+    {
+      "project": "Mod-Performance-Work/Mekanism",
+      "name": "Mekanism Ultimate",
+      "modid": "mekanismultimate",
+      "version": "9.10.51-modern.13-perf.3",
+      "source": "Mod-Performance-Work/Mekanism/output/Mekanism-Modern-1.7.10-9.10.51-modern.13-perf.3-Ultimate.jar",
+      "filename": "Mekanism-Modern-1.7.10-9.10.51-modern.13-perf.3-Ultimate.jar",
+      "status": "Matched module set verified in Forge",
+      "embeddedMods": [],
+      "alternative": false,
+      "path": "mods/Mekanism-Modern-1.7.10-9.10.51-modern.13-perf.3-Ultimate.jar",
+      "bytes": 58680,
+      "sha256": "7c73a9d1f3e7a1e3b45ef86530fc6d00c0673f35852d83d7a78fb262de0c6006",
+      "sourceArchive": {
+        "path": "sources/Mekanism-Modern-1.7.10-9.10.51-modern.13-perf.3-sources.zip",
+        "bytes": 19625869,
+        "sha256": "022c9ea00cd45c03d5bc13ef58ee1ee3a4d548e0116492c8f2d91b07601079b0"
+      }
+    },
+    {
+      "project": "TailscaleLAN-1.7.10",
+      "name": "Tailscale LAN",
+      "modid": "tailscalelan",
+      "version": "1.0.0",
+      "source": "TailscaleLAN-1.7.10/dist/TailscaleLAN-1.7.10-1.0.0.jar",
+      "filename": "TailscaleLAN-1.7.10-1.0.0.jar",
+      "status": "Optional LAN host helper",
+      "embeddedMods": [],
+      "alternative": false,
+      "path": "mods/TailscaleLAN-1.7.10-1.0.0.jar",
+      "bytes": 26295,
+      "sha256": "bd99bba9f4e985849bc8150d3b2baf6bf4e1b846a0d5fab45ef7f572303aa18d",
+      "sourceArchive": {
+        "path": "sources/TailscaleLAN-1.7.10-1.0.0-sources.zip",
+        "bytes": 22166,
+        "sha256": "d9ffdd23361aebabc0adfeea4862bff3b1be884e534d83e84c2881203d5f04e2"
+      }
+    },
+    {
+      "project": "Mekanism-Recipe-Guard-1.7.10",
+      "name": "Legacy Crafting Fix",
+      "modid": "legacycraftingfix",
+      "version": "1.0.0",
+      "source": "Mekanism-Recipe-Guard-1.7.10/dist/LegacyCraftingFix-1.7.10-1.0.0.jar",
+      "filename": "LegacyCraftingFix-1.7.10-1.0.0.jar",
+      "status": "Optional compatibility addon",
+      "embeddedMods": [],
+      "alternative": false,
+      "path": "mods/LegacyCraftingFix-1.7.10-1.0.0.jar",
+      "bytes": 8740,
+      "sha256": "d43dd1960dc4c38644314afc87a7698f57f157ca4c817865544d80fe517b33b9",
+      "sourceArchive": {
+        "path": "sources/LegacyCraftingFix-1.7.10-1.0.0-sources.zip",
+        "bytes": 19605,
+        "sha256": "bb613325b4a4f878975cbdf23398c242b98380fa7fb463659d009259d8ab5fb6"
+      }
     }
   ],
   "dependenciesAndTools": [
@@ -206,5 +320,6 @@
     }
   ],
   "unavailable": [],
-  "updated": "2026-11-23T21:16:16.407316+04:00"
+  "updated": "2026-12-10T17:35:03+04:00",
+  "release": "builds-2026-12-10"
 }

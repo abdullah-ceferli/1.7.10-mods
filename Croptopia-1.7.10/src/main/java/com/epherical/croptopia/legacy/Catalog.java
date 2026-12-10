@@ -43,7 +43,8 @@ public final class Catalog {
         Configuration cfg=new Configuration(file);cfg.load();
         generation=cfg.getBoolean("generateInNewChunks","world",true,"Generate original crops and trees in newly explored Overworld chunks.");
         cropRarity=cfg.getInt("cropPatchRarity","world",12,1,10000,"Croptopia crop patch rarity; Cultural Delights uses its original rarity of 25.");
-        treeRarity=cfg.getInt("fruitTreeRarity","world",10,1,10000,"One fruit-tree placement attempt per this many eligible chunks.");cfg.save();
+        treeRarity=cfg.getInt("fruitTreeRarity","world",10,1,10000,"One fruit-tree placement attempt per this many eligible chunks.");
+        cfg.save();
         for(JsonElement e:data.getAsJsonArray("crops")) {
             JsonObject c=e.getAsJsonObject();String id=str(c,"id","");Plant p=new Plant(id,c,false);crops.put(id,p);GameRegistry.registerBlock(p,(Class<? extends ItemBlock>)null,id);
             if(yes(c,"double")) {Plant top=new Plant("corn_upper",c,true);crops.put("corn_upper",top);GameRegistry.registerBlock(top,(Class<? extends ItemBlock>)null,"corn_upper");}

@@ -35,6 +35,7 @@ public final class StationScreen extends GuiScreen {
     public double[] cursor(float plane){return scene.plane(lastX,lastY,width,height,plane);}
     public void fillRecipe(String id,boolean bulk){send(Actions.FILL,0,0,bulk?1:0,0,id);}
     public void tooltip(ItemStack stack,int x,int y){renderToolTip(stack,x,y);}
+    public void hint(String text,int x,int y){drawHoveringText(Collections.singletonList(text),x,y,mc.fontRenderer);}
     public boolean showRecipe(ItemStack stack,boolean usages){
         if(Stacks.empty(stack)||!cpw.mods.fml.common.Loader.isModLoaded("NotEnoughItems"))return false;
         recipeView=true;visiting=this;boolean opened=com.pockyl.handson_delight.compat.nei.NEIHooks.view(stack,usages);if(!opened){recipeView=false;visiting=null;}return opened;

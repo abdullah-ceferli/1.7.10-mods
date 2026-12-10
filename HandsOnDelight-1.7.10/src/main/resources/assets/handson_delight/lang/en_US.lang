@@ -38,3 +38,5 @@ tag.item.handson_delight.workshop=Workshop Materials
 item.handson_delight.raw_mutton.name=Raw Mutton
 item.handson_delight.cooked_mutton.name=Cooked Mutton
 item.handson_delight.dried_seaweed.name=Dried Sea Lettuce
+
+handson_delight.feast.use_bowl=Use a bowl to take a serving, then eat it from your inventory.

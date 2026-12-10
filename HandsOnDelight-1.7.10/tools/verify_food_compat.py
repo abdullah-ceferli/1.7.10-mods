@@ -17,7 +17,7 @@ def main():
         jars=sorted((R.parent/folder/'build/libs').glob(prefix+'*.jar'));source=max(jars,key=lambda p:p.stat().st_mtime);shutil.copy2(source,run/'mods'/source.name)
     for source in Path('D:/programs/Maincraft/Minecraft/game/mods').glob('*.jar'):
         if source.name.lower().startswith('chisel'):shutil.copy2(source,run/'mods'/source.name)
-    display=Path(r'D:/IndustrialTechnology/DisplayDelight-1.7.10/build/libs/displaydelight-1.7.10-1.7.0-backport.1.jar')
+    display=R.parent/'DisplayDelight-1.7.10/build/libs/displaydelight-1.7.10-1.7.0-backport.1.jar'
     if display.exists():shutil.copy2(display,run/'mods'/display.name)
     if a.client:
         (run/'options.txt').write_text('renderDistance:4\nmaxFps:60\npauseOnLostFocus:false\n')

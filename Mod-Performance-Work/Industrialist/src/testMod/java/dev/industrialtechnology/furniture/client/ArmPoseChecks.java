@@ -1,0 +1,10 @@
+package dev.industrialtechnology.furniture.client;
+import dev.industrialtechnology.furniture.*;import net.minecraft.client.Minecraft;import net.minecraft.client.entity.EntityOtherPlayerMP;import net.minecraft.client.renderer.entity.*;import net.minecraft.entity.Entity;import net.minecraft.entity.player.EntityPlayer;import net.minecraft.client.model.ModelBiped;import org.lwjgl.opengl.GL11;import java.util.*;
+import static dev.industrialtechnology.furniture.FurnitureChecks.check;
+public final class ArmPoseChecks {
+    public static void run(Minecraft mc,List<String> report){RenderPlayer shared=(RenderPlayer)RenderManager.instance.getEntityRenderObject(mc.thePlayer);RenderPlayer fresh=new RenderPlayer();Entity saved=mc.thePlayer.ridingEntity;EntityOtherPlayerMP other=new EntityOtherPlayerMP(mc.theWorld,new com.mojang.authlib.GameProfile(new UUID(0,218),"SeatedOther"));EntitySeat seat=new EntitySeat(mc.theWorld,32,70,32,.5625,false,0);GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);GL11.glPushMatrix();try{
+        mc.thePlayer.ridingEntity=null;fresh.renderFirstPersonArm(mc.thePlayer);float x=fresh.modelBipedMain.bipedRightArm.rotateAngleX,y=fresh.modelBipedMain.bipedRightArm.rotateAngleY,z=fresh.modelBipedMain.bipedRightArm.rotateAngleZ;
+        for(int i=0;i<12;i++){EntityPlayer drawn=(i&1)==0?mc.thePlayer:other;drawn.ridingEntity=seat;shared.doRender(drawn,0,-100,0,0,1);check(!shared.modelBipedMain.isRiding&&!shared.modelArmor.isRiding&&!shared.modelArmorChestplate.isRiding,"Seated player left riding pose in shared models");drawn.ridingEntity=null;mc.thePlayer.ridingEntity=null;shared.renderFirstPersonArm(mc.thePlayer);ModelBiped m=shared.modelBipedMain;check(Math.abs(m.bipedRightArm.rotateAngleX-x)<.000001&&Math.abs(m.bipedRightArm.rotateAngleY-y)<.000001&&Math.abs(m.bipedRightArm.rotateAngleZ-z)<.000001,"Arm bent after local/other player sat");}
+        report.add("PASS: 12 real local/remote RenderPlayer draws followed immediately by native first-person arm renders match a fresh model; all shared armor riding flags cleared");
+    }finally{mc.thePlayer.ridingEntity=saved;other.ridingEntity=null;GL11.glPopMatrix();GL11.glPopAttrib();}}
+}

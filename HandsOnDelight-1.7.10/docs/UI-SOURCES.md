@@ -22,3 +22,5 @@ The compatibility layer reads the original authored scene JSON. The release incl
 `upstream.json` records repository revisions. `asset-sources.json` records the original Farmer's Delight artwork revision and hash. `ui-assets.json` records included source-scene/model hashes. All original MIT notices are included in the JAR and source archive. Native adaptations use Minecraft 1.7.10's inventory, rendering and Forge network APIs.
 
 Native board placement/removal audio maps modern vanilla `block.wood.place` / `block.wood.hit` to native `dig.wood` / `step.wood`. These are the original Farmer's Delight event mappings, adapted to the 1.7.10 sound registry. JOML 1.10.5 preserves the original quaternion/matrix pose calculations and is shaded into `com.pockyl.handson_delight.math.joml`.
+
+Backport.8 retains the original filter tooltip text and 0.8-second, two-pixel empty-filter nod. Recipe readiness considers inventory, carried stack and station ingredients as the original does. Original book cubes/UVs and pivots are compiled once; three opening-angle framebuffer comparisons match the previous renderer byte for byte. Authored assets remain unchanged.

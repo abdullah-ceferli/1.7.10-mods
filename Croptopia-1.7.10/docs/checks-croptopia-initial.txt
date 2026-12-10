@@ -7,4 +7,7 @@ PASS: All 292 available original crafting recipes match a real native grid and r
 PASS: Reusable utensils return independent one-item crafting remainders (5 checked)
 PASS: Original fishing table replacement produces weighted source seafood and retains ordinary catches
 PASS: A real mature crop is saved for a second-JVM reload check
+PASS: Brambleback spawns through vanilla /summon and is absent from all biome spawn lists
+PASS: Native melee deals 12 damage and pushes its target, and the mob starts at 100 health
+PASS: Native death drops 2–3 Raw Ravager Meat or Cooked Ravager Meat when burning
 Failed: 0

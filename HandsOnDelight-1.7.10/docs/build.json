@@ -1,7 +1,7 @@
 {
-  "jar": "D:\\1.7.10-mods\\HandsOnDelight-1.7.10\\build\\libs\\handson-delight-1.7.10-1.5.1-backport.7.jar",
-  "sha256": "7bbd688ad83ba174112e5b1627fd2f9bd51fa037607ba498b2b9e07e09250f95",
-  "javaUnits": 45,
+  "jar": "D:\\1.7.10-mods\\HandsOnDelight-1.7.10\\build\\libs\\handson-delight-1.7.10-1.5.1-backport.9.jar",
+  "sha256": "0a95dd6a561b446764a1afb687c1c1a033ca1b6b907ee03025d069652fb94e57",
+  "javaUnits": 46,
   "nativeCompilerApi": "D:\\1.7.10-mods\\industrialMOD\\.gradle-user\\caches\\minecraft\\net\\minecraftforge\\forge\\1.7.10-10.13.4.1614-1.7.10\\forgeSrc-1.7.10-10.13.4.1614-1.7.10.jar",
   "tests": false
 }

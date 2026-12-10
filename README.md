@@ -4,16 +4,16 @@ Factory automation, hands-on cooking, farming, 3D food displays, client tools an
 
 **Requires Java 8 and Minecraft Forge 10.13.4.1614.**
 
-**[Download the build collection](https://github.com/abdullah-ceferli/1.7.10-mods/releases/tag/builds-2026-11-18)** · **[Browse individual JARs](Latest-Mods/README.md)** · **[Report a bug](https://github.com/abdullah-ceferli/1.7.10-mods/issues)**
+**[Download the build collection](https://github.com/abdullah-ceferli/1.7.10-mods/releases/tag/builds-2026-12-10)** · **[Browse individual JARs](Latest-Mods/README.md)** · **[Report a bug](https://github.com/abdullah-ceferli/1.7.10-mods/issues)**
 
 ## Pick a mod
 
 | Mod | Current build | What it adds | Status | Download |
 | --- | --- | --- | --- | --- |
-| [Industrial Technology](<industrialMOD/README.md>) | 2.16.0 | Carpenter/Chisel building, centered animated hatches, colored lamps, HBM integration and bundled OpenComputers. | Built | [Download JAR](Latest-Mods/mods/IndustrialTechnology-1.7.10-2.16.0.jar) |
-| [Hands-On Delight](<HandsOnDelight-1.7.10/README.md>) | 1.5.1-backport.7 | Stir cooking pots, turn food in skillets and use the cutting board through the original 3D station interface. | Built | [Download JAR](Latest-Mods/mods/handson-delight-1.7.10-1.5.1-backport.7.jar) |
+| [Industrial Technology](Mod-Performance-Work/Industrialist/BUILDING_STICK_GUIDE.md) | 2.29.0 | Blueprint placement with a free camera, Carpenter/Chisel building, railway and factory automation, and bundled OpenComputers. | Forge client and server builder checks passed | [Download JAR](https://github.com/abdullah-ceferli/1.7.10-mods/releases/download/builds-2026-12-10/IndustrialTechnology-1.7.10-2.29.0.jar) |
+| [Hands-On Delight](<HandsOnDelight-1.7.10/README.md>) | 1.5.1-backport.9 | Stir cooking pots, turn food in skillets and use the cutting board through the original 3D station interface. | Built | [Download JAR](Latest-Mods/mods/handson-delight-1.7.10-1.5.1-backport.9.jar) |
 | [Display Delight](<DisplayDelight-1.7.10/README.md>) | 1.7.0-backport.1 | Place 3D food displays and plates linked to supported food items. | Built | [Download JAR](https://github.com/abdullah-ceferli/1.7.10-mods/releases/download/builds-2026-11-18/displaydelight-1.7.10-1.7.0-backport.1.jar) |
-| [Croptopia](<Croptopia-1.7.10/README.md>) | 4.0.1-backport.2 | An experimental backport with 300 foods, 58 crops and 27 fruit-tree families. | Experimental | [Download JAR](Latest-Mods/mods/croptopia-1.7.10-4.0.1-backport.2.jar) |
+| [Croptopia](<Croptopia-1.7.10/README.md>) | 4.0.1-backport.4 | 300 foods, 58 crops, 27 fruit-tree families and a command-only Brambleback that drops Ravager Meat. | Experimental | [Download JAR](Latest-Mods/mods/croptopia-1.7.10-4.0.1-backport.4.jar) |
 | [Offline Skins](<industrialMOD/offline skin mod/README.md>) | 1.2.0 | Local skin selection, LAN sharing and optional accepted-friends sharing. | Built | [Download JAR](https://github.com/abdullah-ceferli/1.7.10-mods/releases/download/builds-2026-11-18/OfflineSkins-1.7.10-1.2.0.jar) |
 | [Mobile Performance](MobilePerformance-1.7.10/README.md) | 1.0.0 | Client rendering budgets and a reversible phone graphics preset. | Android test build | [Download JAR](Latest-Mods/mods/MobilePerformance-1.7.10-1.0.0.jar) |
 | [ZalithRender](ZalithRender-1.7.10/README.md) | 0.2.0 | Chunk vertex-buffer cache, 60/70 FPS frame pacing and bounded extra upload work for Zalith 1 and 2. | Experimental; Android untested | [Download JAR](ZalithRender-1.7.10/releases/ZalithRender-1.7.10-0.2.0.jar) |
@@ -58,3 +58,13 @@ Original mods, code, models, textures and audio retain their original authors an
 **Cultural Delights and Scape and Run: Parasites are excluded from the current public source tree and release downloads.** The maintainer has not contacted their original mod owners, and redistribution permission has not been confirmed. The development projects are kept locally; existing Git history is unchanged.
 
 For development setup and local build prerequisites, see the project READMEs and [repository guide](GITHUB_UPLOAD.md).
+
+Install matching gameplay JARs on the server and clients. The [collection guide](Latest-Mods/README.md) lists the verified Mekanism module set, the Wayfarer's Map LAN build and the optional compatibility tools.
+
+Industrial Technology 2.17.1 fixes chair/cushion sitting height, delayed seat movement and the white cushion icon's transparency. Existing placed furniture remains compatible.
+
+Industrial Technology 2.18.0 adds sixteen connectable sofa colors, a 54-slot fridge and a four-knife countertop holder, and clears stale first-person arm poses after furniture sitting. [Kitchen controls and recipes](industrialMOD/KITCHEN_GUIDE.md). Hands-On Delight backport.9 fixes basket crafting and hollow-block lighting. Use a bowl to take a serving from a large placed feast, then eat it from your inventory. Replace both old JARs on the host and clients.
+
+Industrial Technology 2.19.0 adds left-leg, right-leg and legless tables in every wood, plus cushions on stair treads and other exposed horizontal surfaces. Its base/HBM server reloads and HBM client checks pass. [Table styles and cushion placement](industrialMOD/FURNITURE_GUIDE.md#table-leg-styles-and-partial-block-cushions-2190). The current local inventory and remaining projects are tracked in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+[Industrial Arcade](OpenComputers-Arcade/README.md) is a separate local world save with a powered OpenComputers PC, a three-level Mario-style platformer and Snake. It uses the OpenComputers already bundled in Industrial Technology; its native boot/input/restart checks pass. Open **Industrial Arcade** from Minecraft's Singleplayer menu after the prepared save is installed.

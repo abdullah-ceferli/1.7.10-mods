@@ -621,6 +621,7 @@ advancements.croptopia.gather_tree_dark_forest.title=Trees of the Dark Side
 advancements.croptopia.gather_tree_dark_forest.description=Gather every sapling from a dark forest or variants
 itemGroup.croptopia.croptopia=Croptopia
 itemGroup.croptopia=Croptopia
+entity.croptopia.brambleback.name=Brambleback
 info.croptopia.seed=This seed will drop in biomes\n categorized as:
 tag.c.crops=Crops
 tag.c.saplings=Saplings

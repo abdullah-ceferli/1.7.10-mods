@@ -33,3 +33,11 @@ The meat icons reuse Farmer's Delight's original meat artwork. Dried Sea Lettuce
 ## Evidence
 
 The dedicated native server fixture loads both food ports plus Chisel, checks all 16 restored recipes, real knife crafting, native drops, furnace results and board assembly. The regression suite verifies 239 eligible assembly recipes and fresh-JVM board/skillet persistence. The client fixture checks all 239 NEI assembly entries, native right-clicks, the original 3D cookbook and world/menu rendering after exit. The shipped main-class/resource payload is compared with that tested fixture. Existing user saves are never opened. Android/Zalith device validation remains pending.
+
+## Baskets and placed feasts (backport.9)
+
+If no installed bamboo provider supplied a usable basket recipe, baskets use four sticks and three canvas in the original basket pattern: `S S / C C / SCS`. The original canvas item remains the fabric ingredient.
+
+Large feasts such as roast chicken are served with a bowl: right-click the placed meal while holding an empty bowl, then eat the serving in your inventory. Pie can be eaten directly when hungry, or sliced with a knife. Empty-handed feast clicks now show a short bowl hint; full hunger still follows native eating rules. Portions, effects, containers and leftovers remain the original Farmer's Delight behavior.
+
+The hollow basket now transmits light instead of inheriting solid-block opacity before its basket flag is initialized. Its original geometry, textures and inventory stay unchanged.
